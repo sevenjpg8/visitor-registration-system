@@ -16,6 +16,11 @@ const VISIT_REASONS = [
     "Consulta"
 ];
 
+// Regular expressions for validating visitor names and document numbers.
+const NAME_REGEX = /^[A-Za-zÁÉÍÓÚÜÑáéíóúüñ]+(?:[ '-][A-Za-zÁÉÍÓÚÜÑáéíóúüñ]+)*$/;
+
+const DOCUMENT_REGEX = /^[A-Za-z0-9]+$/;
+
 function VisitForm({
     onSubmit,
     loading,
@@ -53,6 +58,20 @@ function VisitForm({
 
         if (!visit.full_name || !visit.document_number || !visit.visit_reason) {
             setFormError("Completa todos los campos antes de continuar.");
+            return;
+        }
+
+        if (!NAME_REGEX.test(visit.full_name)) {
+            setFormError(
+                "El nombre solo puede contener letras, espacios, guiones y apóstrofes."
+            );
+            return;
+        }
+
+        if (!DOCUMENT_REGEX.test(visit.document_number)) {
+            setFormError(
+                "El documento solo puede contener letras y números, sin espacios."
+            );
             return;
         }
 

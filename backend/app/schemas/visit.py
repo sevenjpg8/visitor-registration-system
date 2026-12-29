@@ -28,6 +28,32 @@ class VisitCreate(BaseModel):
 
         return value
 
+    @field_validator("full_name")
+    @classmethod
+    def validate_full_name(cls, value: str) -> str:
+        import re
+
+        pattern = r"^[A-Za-zÁÉÍÓÚÜÑáéíóúüñ]+(?:[ '-][A-Za-zÁÉÍÓÚÜÑáéíóúüñ]+)*$"
+
+        if not re.fullmatch(pattern, value):
+            raise ValueError(
+                "The name can only contain letters, spaces, hyphens and apostrophes."
+            )
+
+        return value
+
+    @field_validator("document_number")
+    @classmethod
+    def validate_document_number(cls, value: str) -> str:
+        import re
+
+        if not re.fullmatch(r"[A-Za-z0-9]+", value):
+            raise ValueError(
+                "The document number can only contain letters and numbers."
+            )
+
+        return value
+
 
 class VisitResponse(BaseModel):
     model_config = ConfigDict(from_attributes=True)
