@@ -1,10 +1,12 @@
 
-import { useState, type FormEvent } from "react";
-import type { VisitCreate } from "../services/visitService";
+import { useEffect, useState, type FormEvent } from "react";
+import type { Visit, VisitCreate } from "../services/visitService";
 
 interface VisitFormProps {
     onSubmit: (visit: VisitCreate) => Promise<void>;
     loading: boolean;
+    editingVisit: Visit | null;
+    onCancelEdit: () => void;
 }
 
 const VISIT_REASONS = [
@@ -14,11 +16,30 @@ const VISIT_REASONS = [
     "Consulta"
 ];
 
-function VisitForm({ onSubmit, loading }: VisitFormProps) {
+function VisitForm({
+    onSubmit,
+    loading,
+    editingVisit,
+    onCancelEdit
+}: VisitFormProps) {
     const [fullName, setFullName] = useState("");
     const [documentNumber, setDocumentNumber] = useState("");
     const [visitReason, setVisitReason] = useState("");
     const [formError, setFormError] = useState("");
+
+    useEffect(() => {
+        if (editingVisit) {
+            setFullName(editingVisit.full_name);
+            setDocumentNumber(editingVisit.document_number);
+            setVisitReason(editingVisit.visit_reason);
+        } else {
+            setFullName("");
+            setDocumentNumber("");
+            setVisitReason("");
+        }
+
+        setFormError("");
+    }, [editingVisit]);
 
     const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
         event.preventDefault();
@@ -38,12 +59,18 @@ function VisitForm({ onSubmit, loading }: VisitFormProps) {
         try {
             await onSubmit(visit);
 
-            setFullName("");
-            setDocumentNumber("");
-            setVisitReason("");
+            if (!editingVisit) {
+                setFullName("");
+                setDocumentNumber("");
+                setVisitReason("");
+            }
         } catch {
             // The parent component handles submission errors.
         }
+    };
+
+    const handleCancel = () => {
+        onCancelEdit();
     };
 
     return (
@@ -56,13 +83,21 @@ function VisitForm({ onSubmit, loading }: VisitFormProps) {
                         stroke="currentColor"
                         strokeWidth="1.8"
                     >
-                        <path d="M12 5v14M5 12h14" />
+                        {editingVisit ? (
+                            <path d="m16 4 4 4M4 20l4-.8L19 8a2.1 2.1 0 0 0-3-3L5 16l-1 4Z" />
+                        ) : (
+                            <path d="M12 5v14M5 12h14" />
+                        )}
                     </svg>
                 </div>
 
                 <div>
-                    <h2>Nueva visita</h2>
-                    <p>Registra los datos del visitante</p>
+                    <h2>{editingVisit ? "Editar visita" : "Nueva visita"}</h2>
+                    <p>
+                        {editingVisit
+                            ? "Modifica los datos del visitante"
+                            : "Registra los datos del visitante"}
+                    </p>
                 </div>
             </div>
 
@@ -133,15 +168,28 @@ function VisitForm({ onSubmit, loading }: VisitFormProps) {
                     {loading ? (
                         <>
                             <span className="button-spinner" />
-                            Registrando...
+                            {editingVisit ? "Guardando..." : "Registrando..."}
                         </>
                     ) : (
                         <>
-                            <span aria-hidden="true">+</span>
-                            Registrar visita
+                            <span aria-hidden="true">
+                                {editingVisit ? "✓" : "+"}
+                            </span>
+                            {editingVisit ? "Guardar cambios" : "Registrar visita"}
                         </>
                     )}
                 </button>
+
+                {editingVisit && (
+                    <button
+                        type="button"
+                        className="cancel-edit-button"
+                        onClick={handleCancel}
+                        disabled={loading}
+                    >
+                        Cancelar edición
+                    </button>
+                )}
 
                 <p className="form-footnote">
                     La fecha y hora se registran automáticamente.

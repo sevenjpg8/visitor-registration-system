@@ -751,4 +751,213 @@
         padding-right: 12px;
         padding-left: 12px;
     }
+    
+}
+
+
+.edit-visit-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 34px;
+    height: 34px;
+    border: 1px solid #e2e6ed;
+    border-radius: 8px;
+    background: #ffffff;
+    color: #64748b;
+    transition: all 0.2s ease;
+}
+
+.edit-visit-button svg {
+    width: 16px;
+    height: 16px;
+}
+
+.edit-visit-button:hover {
+    color: #315bbe;
+    background: #eef3ff;
+    border-color: #cbd8f5;
+}
+
+.edit-visit-button:focus-visible {
+    outline: 3px solid rgba(49, 91, 190, 0.2);
+    outline-offset: 2px;
+}
+
+.cancel-edit-button {
+    width: 100%;
+    padding: 11px;
+    margin-top: 10px;
+    border: 1px solid #e2e6ed;
+    border-radius: 8px;
+    background: #ffffff;
+    color: #64748b;
+    font-size: 13px;
+    font-weight: 600;
+    transition: all 0.2s ease;
+}
+
+.cancel-edit-button:hover {
+    background: #f5f6f8;
+    color: #242b38;
+}
+
+.visit-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.delete-visit-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 34px;
+    height: 34px;
+    padding: 0;
+    border: 1px solid #e2e6ed;
+    border-radius: 8px;
+    background: #ffffff;
+    color: #dc5555;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.delete-visit-button:hover {
+    background: #fff0f0;
+    border-color: #f2caca;
+    color: #c53030;
+}
+
+/* Delete confirmation modal */
+
+.delete-modal-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    background: rgba(15, 23, 42, 0.45);
+    backdrop-filter: blur(3px);
+    animation: modal-overlay-appear 0.2s ease;
+}
+
+.delete-modal {
+    width: 100%;
+    max-width: 420px;
+    padding: 32px;
+    border: 1px solid #e9edf3;
+    border-radius: 16px;
+    background: #ffffff;
+    box-shadow: 0 20px 60px rgba(15, 23, 42, 0.18);
+    text-align: center;
+    animation: modal-appear 0.25s ease;
+}
+
+.delete-modal-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 58px;
+    height: 58px;
+    margin: 0 auto 18px;
+    border-radius: 50%;
+    background: #fff0f0;
+    color: #dc5555;
+}
+
+.delete-modal h2 {
+    margin: 0 0 10px;
+    color: #1e293b;
+    font-size: 20px;
+    font-weight: 700;
+}
+
+.delete-modal p {
+    margin: 0;
+    color: #64748b;
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+.delete-modal p strong {
+    color: #334155;
+    font-weight: 600;
+}
+
+.delete-modal-actions {
+    display: flex;
+    gap: 12px;
+    margin-top: 28px;
+}
+
+.delete-modal-actions button {
+    flex: 1;
+    min-height: 42px;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+}
+
+.delete-modal-cancel {
+    border: 1px solid #e2e8f0;
+    background: #ffffff;
+    color: #475569;
+}
+
+.delete-modal-cancel:hover {
+    border-color: #cbd5e1;
+    background: #f8fafc;
+}
+
+.delete-modal-confirm {
+    border: 1px solid #dc5555;
+    background: #dc5555;
+    color: #ffffff;
+}
+
+.delete-modal-confirm:hover:not(:disabled) {
+    border-color: #c53030;
+    background: #c53030;
+}
+
+.delete-modal-actions button:disabled {
+    cursor: not-allowed;
+    opacity: 0.6;
+}
+
+@keyframes modal-overlay-appear {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+@keyframes modal-appear {
+    from {
+        opacity: 0;
+        transform: translateY(8px) scale(0.98);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+@media (max-width: 480px) {
+    .delete-modal {
+        padding: 26px 22px;
+    }
+
+    .delete-modal-actions {
+        flex-direction: column-reverse;
+    }
 }

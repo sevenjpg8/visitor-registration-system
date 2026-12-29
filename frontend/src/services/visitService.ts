@@ -42,3 +42,37 @@ export async function getVisits(): Promise<Visit[]> {
 
     return response.json();
 }
+
+
+export async function updateVisit(
+    id: number,
+    visit: VisitCreate
+): Promise<{ message: string }> {
+    const response = await fetch(`${API_URL}/api/visits/${id}`, {
+        method: "PUT",
+        headers: {
+            "Content-Type": "application/json"
+        },
+        body: JSON.stringify(visit)
+    });
+
+    if (!response.ok) {
+        throw new Error("Failed to update visit.");
+    }
+
+    return response.json();
+}
+
+export async function deleteVisit(
+    id: number
+): Promise<{ message: string }> {
+    const response = await fetch(`${API_URL}/api/visits/${id}`, {
+        method: "DELETE"
+    });
+
+    if (!response.ok) {
+        throw new Error("Failed to delete visit.");
+    }
+
+    return response.json();
+}
