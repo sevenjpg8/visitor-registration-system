@@ -71,6 +71,7 @@ visitor-registration-system/
 │
 ├── docs/
 │   ├── conversations/
+│   │   ├── 00-AI-ASSISTANCE.md
 │   │   ├── 01-analisis-y-diseño.md
 │   │   ├── 02-configuracion-entorno.md
 │   │   ├── 03-backend.md
@@ -114,7 +115,6 @@ visitor-registration-system/
 │   └── package-lock.json
 │
 ├── .gitignore
-├── PROMPTS.md
 └── README.md
 ```
 
@@ -126,7 +126,7 @@ The project uses MySQL as its relational database.
 
 Execute the SQL script located at:
 
-`docs/database-setup.sql`
+`docs/database/database-setup.sql`
 
 This script creates:
 
@@ -137,7 +137,9 @@ This script creates:
 - The `sp_update_visit` stored procedure.
 - The `sp_delete_visit` stored procedure.
 
-You can execute the script using MySQL Workbench or the MySQL command-line client.
+The script automatically creates the visitor_registration database if it does not already exist. This configuration is intended for local development. In Railway, the database is provided by the MySQL service and must be initialized using the appropriate database configuration.
+
+You can execute the script using MySQL Workbench.
 
 ### Database Structure
 
@@ -154,29 +156,6 @@ The application uses a `visits` table with the following fields:
 
 See `docs/database-model.md` for the database model.
 
-## Environment Variables
-
-### Backend
-
-Create a `.env` file inside the `backend/` directory:
-
-```env
-DB_HOST=localhost
-DB_PORT=3306
-DB_USER=root
-DB_PASSWORD=your_password
-DB_NAME=visitor_registration
-```
-
-### Frontend
-
-Create a `.env` file inside the `frontend/` directory:
-
-```env
-VITE_API_URL=http://127.0.0.1:8000
-```
-
-Do not commit `.env` files or expose database credentials.
 
 ## Installation and Execution
 
@@ -195,17 +174,35 @@ Navigate to the backend directory:
 cd backend
 ```
 
-Create and activate a virtual environment:
+Create a virtual environment:
 
-```bash
+```powershell
 python -m venv .venv
 ```
 
-On Windows:
+Alternatively, if `python` is not recognized, use:
+
+```powershell
+py -m venv .venv
+```
+
+Activate the virtual environment:
 
 ```powershell
 .venv\Scripts\activate
 ```
+
+Create a `.env` file inside the `backend/` directory with the following configuration:
+
+```env
+DB_HOST=localhost
+DB_PORT=3306
+DB_USER=root
+DB_PASSWORD=your_password
+DB_NAME=visitor_registration
+```
+
+Replace `your_password` with your local MySQL password.
 
 Install dependencies:
 
@@ -213,7 +210,7 @@ Install dependencies:
 pip install -r requirements.txt
 ```
 
-Configure the backend `.env` file and initialize the MySQL database and stored procedures.
+Initialize the MySQL database and stored procedures using the SQL script described in the Database Configuration section.
 
 Start the API:
 
@@ -281,11 +278,13 @@ Base URL: `/api/visits`
 
 Additional technical documentation is available in the `docs/` directory:
 
-- `sequence-create-visit.md`: Visit registration sequence diagram.
-- `sequence-get-visits.md`: Daily visits retrieval sequence diagram.
-- `database-model.md`: Database structure and stored procedures.
-- `visitor-registration-mockup.png`: Application interface mockup.
-- `database-setup.sql`: SQL script to initialize the database, table, and stored procedures.
+- [Create Visit Sequence](docs/sequence-create-visit.md): Visit registration sequence diagram.
+- [Get Visits Sequence](docs/sequence-get-visits.md): Daily visits retrieval sequence diagram.
+- [Database Model](docs/database-model.md): Database structure and stored procedures.
+- [Database Setup Script](docs/database/database-setup.sql): SQL script to initialize the database, table, and stored procedures.
+- [Application Mockup](docs/visitor-registration-mockup.png): Application interface mockup.
+
+This project was developed with assistance from ChatGPT. The AI usage overview and links to the actual development conversations are available in [AI-ASSISTANCE.md](docs/conversations/00-AI-ASSISTANCE.md)
 
 ## License
 
