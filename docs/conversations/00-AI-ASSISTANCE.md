@@ -18,9 +18,12 @@ The development process was iterative. Prompts, responses, technical decisions, 
 2. [Environment Setup](02-environment-configuration.md)
 3. [Backend Development](03-backend.md)
 4. [Frontend Development](04-frontend.md)
-5. [Frontend Continuation](05-frontend-continuation.md)
-6. [Documentation](06-documentation.md)
-7. [Deployment](07-deployment.md)
-8. [Final adjustments and closure](08-final-adjustments-project-closure.md)
+5. [Improve Visit Interface](05-improve-visits-interface.md)
+6. [Frontend Continuation](06-frontend-continuation.md)
+7. [Documentation](07-documentation.md)
+8. [Deployment](08-deployment.md)
+9. [Final adjustments and closure](09-final-adjustments-project-closure.md)
+10. [README Review and Railway Setup](10-readme-review-and-railway-setup.md)
+11. [Deliverables Audit and v0 Notes](11-deliverables-audit-and-v0-notes.md)
 
 These records preserve the actual development conversations rather than presenting generated examples as original prompts.

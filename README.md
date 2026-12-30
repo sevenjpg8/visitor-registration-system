@@ -72,13 +72,17 @@ visitor-registration-system/
 ├── docs/
 │   ├── conversations/
 │   │   ├── 00-AI-ASSISTANCE.md
-│   │   ├── 01-analisis-y-diseño.md
-│   │   ├── 02-configuracion-entorno.md
+│   │   ├── 01-analysis-and-design.md
+│   │   ├── 02-environment-configuration.md
 │   │   ├── 03-backend.md
 │   │   ├── 04-frontend.md
-│   │   ├── 05-frontend-continuacion.md
-│   │   ├── 06-documentacion.md
-│   │   └── 07-despliegue.md
+│   │   ├── 05-frontend-continuation.md
+│   │   ├── 06-documentation.md
+│   │   ├── 07-deployment.md
+│   │   ├── 08-final-adjustments-project-closure.md
+│   │   ├── 09-final-adjustments-project-closure.md
+│   │   ├── 10-readme-review-and-railway-setup.md
+│   │   └── 11-deliverables-audit-and-v0-notes.md
 │   │
 │   ├── database/
 │   │   └── database-setup.sql
@@ -241,6 +245,10 @@ npm install
 ```
 
 Configure the frontend `.env` file.
+
+```bash
+VITE_API_URL=http://127.0.0.1:8000
+```
 
 Start the development server:
 
