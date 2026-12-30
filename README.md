@@ -38,41 +38,83 @@ A web application for registering visitors and managing daily visit records. The
 ```text
 visitor-registration-system/
 │
+├── .github/
+├── .vscode/
+│
 ├── backend/
 │   ├── app/
 │   │   ├── database/
+│   │   │   ├── __init__.py
 │   │   │   └── connection.py
+│   │   │
 │   │   ├── repositories/
+│   │   │   ├── __init__.py
 │   │   │   └── visit_repository.py
+│   │   │
 │   │   ├── routes/
+│   │   │   ├── __init__.py
 │   │   │   └── visit_routes.py
+│   │   │
 │   │   ├── schemas/
+│   │   │   ├── __init__.py
 │   │   │   └── visit.py
+│   │   │
 │   │   ├── services/
+│   │   │   ├── __init__.py
 │   │   │   └── visit_service.py
+│   │   │
+│   │   ├── __init__.py
 │   │   └── main.py
-│   ├── .env.example
+│   │
+│   ├── Procfile
 │   └── requirements.txt
+│
+├── docs/
+│   ├── conversations/
+│   │   ├── 01-analisis-y-diseño.md
+│   │   ├── 02-configuracion-entorno.md
+│   │   ├── 03-backend.md
+│   │   ├── 04-frontend.md
+│   │   ├── 05-frontend-continuacion.md
+│   │   ├── 06-documentacion.md
+│   │   └── 07-despliegue.md
+│   │
+│   ├── database/
+│   │   └── database-setup.sql
+│   │
+│   ├── database-model.md
+│   ├── sequence-create-visit.md
+│   ├── sequence-get-visits.md
+│   └── visitor-registration-mockup.png
 │
 ├── frontend/
 │   ├── src/
 │   │   ├── assets/
+│   │   │   ├── hero.png
+│   │   │   ├── react.svg
+│   │   │   └── vite.svg
+│   │   │
 │   │   ├── components/
+│   │   │   ├── Clock.tsx
+│   │   │   ├── DayHeading.tsx
+│   │   │   ├── SiteHeader.tsx
+│   │   │   ├── VisitForm.tsx
+│   │   │   ├── VisitSearch.tsx
+│   │   │   └── VisitTable.tsx
+│   │   │
 │   │   ├── services/
-│   │   ├── App.tsx
+│   │   │   └── visitService.ts
+│   │   │
 │   │   ├── App.css
-│   │   └── index.css
-│   ├── .env.example
-│   └── package.json
+│   │   ├── App.tsx
+│   │   ├── index.css
+│   │   └── main.tsx
+│   │
+│   ├── package.json
+│   └── package-lock.json
 │
-├── docs/
-│   ├── sequence-create-visit.md
-│   ├── database/
-│   │   ├── database-setup.sql
-│   ├── sequence-get-visits.md
-│   ├── database-model.md
-│   └── visitor-registration-mockup.png
-│
+├── .gitignore
+├── PROMPTS.md
 └── README.md
 ```
 
