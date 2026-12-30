@@ -1,0 +1,250 @@
+# Visitor Registration System
+
+A web application for registering visitors and managing daily visit records. The system allows operators to register, view, search, edit, and delete visitor records through a simple and responsive interface.
+
+## Features
+
+- Register visitors with their full name, document number, and visit reason.
+- Automatically record the registration date and time.
+- Display visits registered on the current day.
+- Search visits by visitor name, document number, or visit reason.
+- Filter visits by category.
+- Edit existing visitor records.
+- Delete records with a confirmation dialog.
+- Validate form data on both frontend and backend.
+- Display registration and operation feedback.
+
+## Technology Stack
+
+**Frontend**
+- React
+- TypeScript
+- Vite
+- CSS
+
+**Backend**
+- Python
+- FastAPI
+- SQLAlchemy
+- PyMySQL
+- Pydantic
+
+**Database**
+- MySQL
+- Stored Procedures
+
+## Project Structure
+
+```text
+visitor-registration-system/
+│
+├── backend/
+│   ├── app/
+│   │   ├── database/
+│   │   │   └── connection.py
+│   │   ├── repositories/
+│   │   │   └── visit_repository.py
+│   │   ├── routes/
+│   │   │   └── visit_routes.py
+│   │   ├── schemas/
+│   │   │   └── visit.py
+│   │   ├── services/
+│   │   │   └── visit_service.py
+│   │   └── main.py
+│   ├── .env.example
+│   └── requirements.txt
+│
+├── frontend/
+│   ├── src/
+│   │   ├── assets/
+│   │   ├── components/
+│   │   ├── services/
+│   │   ├── App.tsx
+│   │   ├── App.css
+│   │   └── index.css
+│   ├── .env.example
+│   └── package.json
+│
+├── docs/
+│   ├── sequence-create-visit.md
+│   ├── database/
+│   │   ├── database-setup.sql
+│   ├── sequence-get-visits.md
+│   ├── database-model.md
+│   └── visitor-registration-mockup.png
+│
+└── README.md
+```
+
+## Database Configuration
+
+The project uses MySQL as its relational database.
+
+### Database Initialization
+
+Execute the SQL script located at:
+
+`docs/database-setup.sql`
+
+This script creates:
+
+- The `visitor_registration` database.
+- The `visits` table.
+- The `sp_create_visit` stored procedure.
+- The `sp_get_visits` stored procedure.
+- The `sp_update_visit` stored procedure.
+- The `sp_delete_visit` stored procedure.
+
+You can execute the script using MySQL Workbench or the MySQL command-line client.
+
+### Database Structure
+
+The application uses a `visits` table with the following fields:
+
+| Column | Type | Description |
+|---|---|---|
+| id | INT | Primary key |
+| full_name | VARCHAR(150) | Visitor's full name |
+| document_number | VARCHAR(20) | Visitor's document number |
+| visit_reason | VARCHAR(50) | Reason for the visit |
+| created_at | DATETIME | Registration timestamp |
+| updated_at | DATETIME | Last modification timestamp |
+
+See `docs/database-model.md` for the database model.
+
+## Environment Variables
+
+### Backend
+
+Create a `.env` file inside the `backend/` directory:
+
+```env
+DB_HOST=localhost
+DB_PORT=3306
+DB_USER=root
+DB_PASSWORD=your_password
+DB_NAME=visitor_registration
+```
+
+### Frontend
+
+Create a `.env` file inside the `frontend/` directory:
+
+```env
+VITE_API_URL=http://127.0.0.1:8000
+```
+
+Do not commit `.env` files or expose database credentials.
+
+## Installation and Execution
+
+### 1. Clone the repository
+
+```bash
+git clone https://github.com/sevenjpg8/visitor-registration-system
+cd visitor-registration-system
+```
+
+### 2. Configure the backend
+
+Navigate to the backend directory:
+
+```bash
+cd backend
+```
+
+Create and activate a virtual environment:
+
+```bash
+python -m venv .venv
+```
+
+On Windows:
+
+```powershell
+.venv\Scripts\activate
+```
+
+Install dependencies:
+
+```bash
+pip install -r requirements.txt
+```
+
+Configure the backend `.env` file and initialize the MySQL database and stored procedures.
+
+Start the API:
+
+```bash
+uvicorn app.main:app --reload
+```
+
+The backend will be available at:
+
+`http://127.0.0.1:8000`
+
+API documentation:
+
+`http://127.0.0.1:8000/docs`
+
+### 3. Configure the frontend
+
+Open another terminal and navigate to the frontend directory:
+
+```bash
+cd frontend
+```
+
+Install dependencies:
+
+```bash
+npm install
+```
+
+Configure the frontend `.env` file.
+
+Start the development server:
+
+```bash
+npm run dev
+```
+
+The frontend will be available at:
+
+`http://localhost:5173`
+
+## API Endpoints
+
+Base URL: `/api/visits`
+
+| Method | Endpoint | Description |
+|---|---|---|
+| POST | `/api/visits` | Register a new visit |
+| GET | `/api/visits` | Retrieve today's visits |
+| PUT | `/api/visits/{id}` | Update an existing visit |
+| DELETE | `/api/visits/{id}` | Delete a visit |
+
+## Business Rules
+
+- Visitor information fields are mandatory.
+- Names accept letters, spaces, hyphens, and apostrophes.
+- Document numbers accept alphanumeric characters.
+- Registration timestamps are generated automatically.
+- Only visits registered on the current day are displayed.
+- Visits are ordered from newest to oldest.
+- Visit reasons must belong to the predefined categories.
+- The application uses the `America/Lima` time zone.
+
+## Documentation
+
+Additional technical documentation is available in the `docs/` directory:
+
+- `sequence-create-visit.md`: Visit registration sequence diagram.
+- `sequence-get-visits.md`: Daily visits retrieval sequence diagram.
+- `database-model.md`: Database structure and stored procedures.
+- `visitor-registration-mockup.png`: Application interface mockup.
+- `database-setup.sql`: SQL script to initialize the database, table, and stored procedures.
+
+## License
+
+This project was developed as part of a technical assessment for FRACTAL.
