@@ -12,7 +12,6 @@ A web application for registering visitors and managing daily visit records. The
 - Edit existing visitor records.
 - Delete records with a confirmation dialog.
 - Validate form data on both frontend and backend.
-- Display registration and operation feedback.
 
 ## Technology Stack
 
